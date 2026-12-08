@@ -1,43 +1,6 @@
-// Site navigation and utilities
+// Site utilities (minimal navigation in footer only)
 document.addEventListener('DOMContentLoaded', function() {
-  // Mobile navigation toggle
-  const navToggle = document.querySelector('.nav-toggle');
-  const siteNav = document.querySelector('.site-nav');
-
-  if (navToggle && siteNav) {
-    navToggle.addEventListener('click', function() {
-      const isExpanded = this.getAttribute('aria-expanded') === 'true';
-      this.setAttribute('aria-expanded', !isExpanded);
-      siteNav.classList.toggle('mobile-open');
-    });
-
-    // Close mobile menu when a link is clicked
-    const navLinks = siteNav.querySelectorAll('a');
-    navLinks.forEach(link => {
-      link.addEventListener('click', function() {
-        navToggle.setAttribute('aria-expanded', 'false');
-        siteNav.classList.remove('mobile-open');
-      });
-    });
-
-    // Close mobile menu when clicking outside
-    document.addEventListener('click', function(event) {
-      if (!event.target.closest('.site-nav') && !event.target.closest('.nav-toggle')) {
-        navToggle.setAttribute('aria-expanded', 'false');
-        siteNav.classList.remove('mobile-open');
-      }
-    });
-
-    // Close on Escape key
-    document.addEventListener('keydown', function(event) {
-      if (event.key === 'Escape') {
-        navToggle.setAttribute('aria-expanded', 'false');
-        siteNav.classList.remove('mobile-open');
-      }
-    });
-  }
-
-  // Set active navigation link
+  // Set active navigation link in footer
   setActiveNavLink();
   window.addEventListener('hashchange', setActiveNavLink);
 

@@ -1,27 +1,26 @@
 <footer>
   <div class="footer-content">
-    <!-- Footer Navigation & Social Links -->
-    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--spacing-lg); flex-wrap: wrap;">
-      <nav class="footer-nav">
-        <a href="{{ '/' | relative_url }}" title="Home">Home</a>
-        <a href="{{ '/articles/' | relative_url }}" title="All Articles">Articles</a>
-        <a href="{{ '/about/' | relative_url }}" title="About">About</a>
+    <!-- Minimal footer with nav + social -->
+    <div class="footer-top">
+      <nav class="footer-nav" aria-label="Navigation">
+        <a href="{{ '/' | relative_url }}">home</a>
+        <span class="separator">·</span>
+        <a href="{{ '/articles/' | relative_url }}">articles</a>
+        <span class="separator">·</span>
+        <a href="{{ '/about/' | relative_url }}">about</a>
       </nav>
-
-      <ul class="footer-social">
-        <li>
-          <a href="https://github.com/bvandermaas" title="GitHub Profile" rel="noopener noreferrer" target="_blank">GitHub</a>
-        </li>
-        <li>
-          <a href="https://linkedin.com/in/bvandermaas" title="LinkedIn Profile" rel="noopener noreferrer" target="_blank">LinkedIn</a>
-        </li>
-      </ul>
     </div>
 
-    <!-- Footer Bottom -->
+    <!-- Social links -->
+    <div class="footer-social">
+      <a href="https://github.com/bvandermaas" title="GitHub" rel="noopener noreferrer" target="_blank">github</a>
+      <span class="separator">·</span>
+      <a href="https://linkedin.com/in/bvandermaas" title="LinkedIn" rel="noopener noreferrer" target="_blank">linkedin</a>
+    </div>
+
+    <!-- Attribution -->
     <div class="footer-bottom">
-      <p>&copy; {{ site.time | date: '%Y' }} {{ site.author }}. All rights reserved.</p>
-      <p>Built with <a href="https://jekyllrb.com/" title="Jekyll" rel="noopener noreferrer" target="_blank">Jekyll</a>.</p>
+      <p>&copy; {{ site.time | date: '%Y' }} {{ site.author }}</p>
     </div>
   </div>
 </footer>

@@ -1,4 +1,4 @@
-// Layout and structure styles - Single column, clean design
+// Layout and structure styles - Minimal, terminal-like design
 * {
   box-sizing: border-box;
 }
@@ -21,122 +21,40 @@ body {
   min-height: 100vh;
 }
 
-// Header/Navigation
+// Header - Minimal, just title
 header.site-header {
-  background-color: var(--surface);
+  background-color: var(--bg);
   border-bottom: 1px solid var(--border);
   padding: var(--spacing-lg) var(--spacing-md);
   position: sticky;
   top: 0;
   z-index: 100;
-
-  @media (min-width: #{$breakpoint-lg}) {
-    padding: var(--spacing-lg) 0;
-  }
 }
 
 .header-content {
   max-width: var(--content-max-width);
   margin: 0 auto;
   padding: 0 var(--spacing-md);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--spacing-md);
 }
 
-.site-branding {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
-  flex: 1;
+.site-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
 
-  h1 {
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 700;
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-
-      &:hover {
-        @include hover-state;
-      }
-
-      &:focus-visible {
-        @include focus-ring;
-      }
-    }
-  }
-
-  p {
-    margin: 0;
-    font-size: 0.875rem;
-    color: var(--muted);
-  }
-}
-
-.nav-toggle {
-  display: none;
-  background: none;
-  border: none;
-  color: var(--accent);
-  cursor: pointer;
-  font-size: 1.5rem;
-  padding: 0;
-
-  @media (max-width: calc(#{$breakpoint-lg} - 1px)) {
-    display: block;
-  }
-
-  &:hover {
-    color: lighten($accent, 10%);
-  }
-
-  &:focus-visible {
-    @include focus-ring;
-  }
-}
-
-// Main navigation
-nav.site-nav {
-  display: flex;
-  gap: var(--spacing-lg);
-  flex-direction: row;
-  align-items: center;
-
-  @media (max-width: calc(#{$breakpoint-lg} - 1px)) {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    background-color: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: var(--spacing-md);
-    gap: var(--spacing-md);
-    width: 100%;
-
-    &.mobile-open {
-      display: flex;
-    }
-  }
-}
-
-nav.site-nav a {
-  color: var(--muted);
-  text-decoration: none;
-  transition: color var(--transition);
-  font-size: 0.95rem;
-
-  &:hover {
+  a {
     color: var(--accent);
-  }
+    text-decoration: none;
 
-  &:focus-visible {
-    @include focus-ring;
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
   }
 }
 
@@ -179,44 +97,35 @@ main {
 
 // Article cards with better spacing
 .post-card {
-  padding: var(--spacing-lg);
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  transition: all var(--transition);
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid var(--border);
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
+  transition: all var(--transition);
 
-  &:hover {
-    background-color: var(--surface-raised);
-    border-color: var(--accent);
-    box-shadow: 0 8px 24px rgba($accent, 0.12);
-    transform: translateY(-2px);
+  &:hover h2 a {
+    color: var(--accent);
   }
 
   h2 {
     margin: 0;
-    border: none;
-    padding: 0;
-    font-size: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
 
     a {
       color: var(--text);
       text-decoration: none;
-
-      &:hover {
-        color: var(--accent);
-        text-decoration: underline;
-      }
+      transition: color var(--transition);
     }
   }
 
   .post-excerpt {
     margin: 0;
     color: var(--muted);
-    line-height: var(--line-height);
+    font-size: 0.95rem;
+    line-height: 1.5;
   }
 
   .post-meta {
@@ -225,56 +134,31 @@ main {
     flex-wrap: wrap;
     gap: var(--spacing-sm);
     font-size: 0.85rem;
+    color: var(--muted);
 
     span {
-      display: inline-flex;
-      align-items: center;
+      display: inline;
 
       &::before {
         content: "•";
-        margin-right: var(--spacing-xs);
+        margin: 0 var(--spacing-xs);
       }
 
       &:first-child::before {
         content: "";
-        margin-right: 0;
+        margin: 0;
       }
     }
   }
 
   .post-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-sm);
-    margin: var(--spacing-sm) 0 0 0;
-
-    .tag {
-      display: inline-block;
-      background-color: rgba($accent, 0.1);
-      color: var(--accent);
-      padding: 4px 8px;
-      border-radius: 3px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all var(--transition);
-
-      &:hover {
-        background-color: rgba($accent, 0.2);
-      }
-    }
+    display: none;
   }
+}
 
-  .read-more {
-    align-self: flex-start;
-    font-weight: 600;
-    color: var(--accent);
-    text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
-  }
+.post-card:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 // Empty state
@@ -320,22 +204,77 @@ main {
   }
 }
 
-// Footer
+// Footer - Minimal inline links
 footer {
-  background-color: var(--surface);
+  background-color: var(--bg);
   border-top: 1px solid var(--border);
-  padding: var(--spacing-xl) var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-md);
   margin-top: auto;
+  font-size: 0.95rem;
 }
 
 .footer-content {
   max-width: var(--content-max-width);
   margin: 0 auto;
+  padding: 0 var(--spacing-md);
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-sm);
 }
 
+.footer-top,
+.footer-social {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.footer-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin: 0;
+  padding: 0;
+}
+
+.footer-nav a,
+.footer-social a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--transition);
+
+  &:hover {
+    color: var(--accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.separator {
+  color: var(--border);
+  margin: 0 var(--spacing-xs);
+}
+
+.footer-bottom {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0;
+  padding: 0;
+  margin-top: var(--spacing-sm);
+  border-top: 1px solid var(--border);
+  padding-top: var(--spacing-sm);
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+// Old footer styles - remove
 .footer-nav {
   display: flex;
   flex-direction: column;
