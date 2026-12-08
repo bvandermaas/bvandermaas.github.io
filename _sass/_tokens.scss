@@ -1,0 +1,94 @@
+// Color tokens - Monokai Charcoal (Purple variant)
+$bg: #000C18;
+$surface: #111827;
+$surface-raised: #1B2433;
+$text: #F8F8F2;
+$muted: #A9B1C3;
+$accent: #AE81FF;
+$pink: #F92672;
+$green: #A6E22E;
+$yellow: #E6DB74;
+$cyan: #66D9EF;
+$orange: #FD971F;
+$border: #344054;
+
+// CSS Custom Properties for easy runtime customization
+:root {
+  --bg: #{$bg};
+  --surface: #{$surface};
+  --surface-raised: #{$surface-raised};
+  --text: #{$text};
+  --muted: #{$muted};
+  --accent: #{$accent};
+  --pink: #{$pink};
+  --green: #{$green};
+  --yellow: #{$yellow};
+  --cyan: #{$cyan};
+  --orange: #{$orange};
+  --border: #{$border};
+
+  // Typography
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, "Courier New", monospace;
+  --line-height: 1.7;
+  --line-height-tight: 1.4;
+
+  // Sizing
+  --sidebar-width: 280px;
+  --content-max-width: 800px;
+  --mobile-breakpoint: 1024px;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  // Transitions
+  --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// Responsive breakpoints
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+
+// Mixins for media queries
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == "small" {
+    @media (max-width: #{$breakpoint-sm}) {
+      @content;
+    }
+  } @else if $breakpoint == "medium" {
+    @media (max-width: #{$breakpoint-md}) {
+      @content;
+    }
+  } @else if $breakpoint == "large" {
+    @media (min-width: #{$breakpoint-lg}) {
+      @content;
+    }
+  } @else if $breakpoint == "xl" {
+    @media (min-width: #{$breakpoint-xl}) {
+      @content;
+    }
+  }
+}
+
+// Focus and hover states
+@mixin focus-ring {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@mixin hover-state {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: color var(--transition);
+
+  &:visited {
+    color: $accent;
+  }
+}

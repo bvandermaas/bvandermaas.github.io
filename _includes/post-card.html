@@ -1,0 +1,46 @@
+<article class="post-card">
+  <header>
+    <h2>
+      <a href="{{ post.url | relative_url }}" title="Read: {{ post.title }}">
+        {{ post.title }}
+      </a>
+    </h2>
+    
+    <div class="post-meta">
+      <span class="post-date">
+        <time datetime="{{ post.date | date_to_xmlschema }}">
+          {{ post.date | date: "%b %d, %Y" }}
+        </time>
+      </span>
+      
+      {% if post.categories.size > 0 %}
+        <span class="post-categories">
+          {% for category in post.categories limit: 2 %}
+            <a href="{{ '/categories/#' | append: category | replace: ' ', '-' | downcase | relative_url }}" class="category-link">
+              {{ category }}
+            </a>
+            {% unless forloop.last %}<span class="separator">,</span>{% endunless %}
+          {% endfor %}
+        </span>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if post.excerpt %}
+    <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 50 }}</p>
+  {% endif %}
+
+  {% if post.tags.size > 0 %}
+    <div class="post-tags">
+      {% for tag in post.tags limit: 5 %}
+        <a href="{{ '/articles/' | relative_url }}#{{ tag | replace: ' ', '-' | downcase }}" class="tag">
+          #{{ tag }}
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <footer>
+    <a href="{{ post.url | relative_url }}" class="read-more">Read article →</a>
+  </footer>
+</article>

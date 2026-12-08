@@ -1,4 +1,8 @@
 ---
 ---
 
-@import "base";
+// Import all SCSS partials
+@import "tokens";
+@import "layout";
+@import "typography";
+@import "code";

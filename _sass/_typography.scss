@@ -1,0 +1,273 @@
+// Typography styles
+h1, h2, h3, h4, h5, h6 {
+  margin: var(--spacing-lg) 0 var(--spacing-sm) 0;
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+  color: var(--text);
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: var(--spacing-sm);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+h5 {
+  font-size: 1.125rem;
+}
+
+h6 {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+p {
+  margin: 0 0 var(--spacing-md) 0;
+  line-height: var(--line-height);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all var(--transition);
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  &:visited {
+    color: $accent;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+strong {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+em {
+  font-style: italic;
+  color: $cyan;
+}
+
+small {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+// Lists
+ul, ol {
+  margin: 0 0 var(--spacing-md) 0;
+  padding-left: var(--spacing-lg);
+  line-height: var(--line-height);
+}
+
+ul ul, ol ol, ul ol, ol ul {
+  margin-top: var(--spacing-sm);
+  margin-bottom: 0;
+}
+
+li {
+  margin-bottom: var(--spacing-xs);
+}
+
+dt {
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: var(--spacing-md);
+}
+
+dd {
+  margin-left: var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
+  color: var(--muted);
+}
+
+// Blockquote
+blockquote {
+  margin: var(--spacing-md) 0;
+  padding-left: var(--spacing-md);
+  border-left: 4px solid var(--accent);
+  color: var(--muted);
+  font-style: italic;
+  line-height: var(--line-height);
+
+  p {
+    margin: 0;
+  }
+
+  cite {
+    display: block;
+    margin-top: var(--spacing-sm);
+    font-style: normal;
+    font-size: 0.875rem;
+    color: var(--muted);
+
+    &::before {
+      content: "— ";
+    }
+  }
+}
+
+// Horizontal rule
+hr {
+  border: none;
+  height: 1px;
+  background-color: var(--border);
+  margin: var(--spacing-xl) 0;
+}
+
+// Table
+table {
+  width: 100%;
+  margin: var(--spacing-md) 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+
+  th {
+    background-color: var(--surface-raised);
+    color: var(--accent);
+    font-weight: 700;
+    text-align: left;
+    padding: var(--spacing-sm);
+    border-bottom: 2px solid var(--border);
+  }
+
+  td {
+    padding: var(--spacing-sm);
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  tr:hover {
+    background-color: rgba($accent, 0.05);
+  }
+}
+
+// Abbreviation
+abbr {
+  border-bottom: 1px dotted var(--border);
+  cursor: help;
+}
+
+// Mark
+mark {
+  background-color: rgba($yellow, 0.2);
+  color: $yellow;
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+// Superscript and subscript
+sup, sub {
+  font-size: 0.75em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sup {
+  top: -0.5em;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+// Meta information (dates, categories, etc)
+.post-meta {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+
+    &::before {
+      content: "•";
+      margin-right: var(--spacing-xs);
+    }
+
+    &:first-child::before {
+      content: "";
+      margin-right: 0;
+    }
+  }
+}
+
+// Reading time and estimates
+.reading-time {
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+// Inline code
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background-color: var(--surface-raised);
+  color: $yellow;
+  padding: 2px 6px;
+  border-radius: 3px;
+  line-height: 1.4;
+}
+
+// Keyboard input
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 3px 6px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+  color: var(--text);
+}
+
+// Utility classes
+.text-muted {
+  color: var(--muted);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-left {
+  text-align: left;
+}

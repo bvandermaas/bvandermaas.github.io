@@ -1,8 +1,10 @@
 ---
-layout: default
-title: "Happy Jekylling!"
+layout: home
+title: "Welcome"
 ---
 
-## You're ready to go!
+# Welcome to my technical blog
 
-Start developing your Jekyll website.
+A collection of thoughts on software development, technology, and continuous learning.
+
+Feel free to explore articles on various topics through the navigation menu.

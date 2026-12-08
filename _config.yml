@@ -1,3 +1,73 @@
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
-baseurl: "" # the subpath of your site, e.g. /blog
-title: "" # the name of your site, e.g. ACME Corp.
+# Site configuration
+url: "https://bvandermaas.github.io"
+baseurl: ""
+title: "bvandermaas"
+description: "Technical blog and personal portfolio"
+author: "bvandermaas"
+
+# Theme and plugins
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      permalink: "/articles/:year/:month/:day/:slug/"
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "page"
+
+# Collections
+collections:
+  posts:
+    output: true
+    permalink: "/articles/:year/:month/:day/:slug/"
+
+# Liquid
+strict_variables: false
+strict_filters: false
+
+# Markdown
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    span:
+      line_numbers: false
+    block:
+      line_numbers: false
+
+# Build settings
+exclude:
+  - .gitignore
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - .bundle
+  - .DS_Store
+  - README.md
+
+keep_files:
+  - .git
+  - .gitignore
+
+# SEO
+social:
+  name: bvandermaas
+  links:
+    - https://github.com/bvandermaas
+
+# Jekyll settings
+incremental: true
+livereload: true
