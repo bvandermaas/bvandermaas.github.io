@@ -1,34 +1,38 @@
 // Site navigation and utilities
 document.addEventListener('DOMContentLoaded', function() {
   // Mobile navigation toggle
-  const sidebarToggle = document.querySelector('.sidebar-toggle');
-  const sidebarContent = document.querySelector('.sidebar-content');
+  const navToggle = document.querySelector('.nav-toggle');
+  const siteNav = document.querySelector('.site-nav');
 
-  if (sidebarToggle) {
-    sidebarToggle.addEventListener('click', function() {
+  if (navToggle && siteNav) {
+    navToggle.addEventListener('click', function() {
       const isExpanded = this.getAttribute('aria-expanded') === 'true';
       this.setAttribute('aria-expanded', !isExpanded);
+      siteNav.classList.toggle('mobile-open');
     });
 
-    // Close sidebar when a link is clicked
-    const navLinks = document.querySelectorAll('.sidebar-nav a');
+    // Close mobile menu when a link is clicked
+    const navLinks = siteNav.querySelectorAll('a');
     navLinks.forEach(link => {
       link.addEventListener('click', function() {
-        sidebarToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-expanded', 'false');
+        siteNav.classList.remove('mobile-open');
       });
     });
 
-    // Close sidebar when clicking outside
+    // Close mobile menu when clicking outside
     document.addEventListener('click', function(event) {
-      if (!event.target.closest('.sidebar') && !event.target.closest('.sidebar-toggle')) {
-        sidebarToggle.setAttribute('aria-expanded', 'false');
+      if (!event.target.closest('.site-nav') && !event.target.closest('.nav-toggle')) {
+        navToggle.setAttribute('aria-expanded', 'false');
+        siteNav.classList.remove('mobile-open');
       }
     });
 
     // Close on Escape key
     document.addEventListener('keydown', function(event) {
       if (event.key === 'Escape') {
-        sidebarToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-expanded', 'false');
+        siteNav.classList.remove('mobile-open');
       }
     });
   }
@@ -39,10 +43,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Add copy button to code blocks
   addCopyButtons();
+
+  // Calculate reading time
+  calculateReadingTime();
 });
 
 function setActiveNavLink() {
-  const navLinks = document.querySelectorAll('.sidebar-nav a');
+  const navLinks = document.querySelectorAll('.site-nav a, .footer-nav a');
   const currentPath = window.location.pathname;
 
   navLinks.forEach(link => {
@@ -142,5 +149,3 @@ function calculateReadingTime() {
     readingTimeElement.textContent = `${readingTime} min read`;
   }
 }
-
-document.addEventListener('DOMContentLoaded', calculateReadingTime);

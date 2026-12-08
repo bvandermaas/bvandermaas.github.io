@@ -1,0 +1,22 @@
+<header class="site-header">
+  <div class="header-content">
+    <div class="site-branding">
+      <h1>
+        <a href="{{ '/' | relative_url }}" title="Back to home">{{ site.title }}</a>
+      </h1>
+      {% if site.description %}
+        <p>{{ site.description }}</p>
+      {% endif %}
+    </div>
+
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation menu">
+      ☰
+    </button>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="{{ '/' | relative_url }}" title="Home">Home</a>
+      <a href="{{ '/articles/' | relative_url }}" title="Browse all articles">Articles</a>
+      <a href="{{ '/about/' | relative_url }}" title="About me">About</a>
+    </nav>
+  </div>
+</header>

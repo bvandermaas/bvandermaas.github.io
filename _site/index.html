@@ -58,58 +58,41 @@
 <body>
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
-  <aside class="sidebar">
-  <div class="sidebar-header">
-    <h1 class="site-title">
-      <a href="/" title="Back to home">bvandermaas</a>
-    </h1>
-    <button class="sidebar-toggle" aria-expanded="false" aria-label="Toggle navigation menu">
+  <header class="site-header">
+  <div class="header-content">
+    <div class="site-branding">
+      <h1>
+        <a href="/" title="Back to home">bvandermaas</a>
+      </h1>
+      
+        <p>Technical blog and personal portfolio</p>
+      
+    </div>
+
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation menu">
       ☰
     </button>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/" title="Home">Home</a>
+      <a href="/articles/" title="Browse all articles">Articles</a>
+      <a href="/about/" title="About me">About</a>
+    </nav>
   </div>
-
-  <nav class="sidebar-content" aria-label="Main navigation">
-    
-      <p class="site-description">Technical blog and personal portfolio</p>
-    
-
-    <ul class="sidebar-nav">
-      <li class="sidebar-nav-item">
-        <a href="/" title="Home">Home</a>
-      </li>
-      <li class="sidebar-nav-item">
-        <a href="/articles/" title="Browse all articles">Articles</a>
-      </li>
-      <li class="sidebar-nav-item">
-        <a href="/categories/" title="Browse by category">Categories</a>
-      </li>
-      <li class="sidebar-nav-item">
-        <a href="/about/" title="About me">About</a>
-      </li>
-    </ul>
-
-    <div class="sidebar-footer">
-      <ul class="social-links">
-        <li class="social-link">
-          <a href="https://github.com/bvandermaas" title="GitHub" rel="noopener noreferrer" target="_blank">GitHub</a>
-        </li>
-      </ul>
-    </div>
-  </nav>
-</aside>
+</header>
 
 
   <main id="main-content">
     <div class="content-wrapper">
-      <header>
-  <h1 class="page-title">bvandermaas</h1>
+      <div class="page-header">
+  <h1>bvandermaas</h1>
   
     <p class="page-meta">Technical blog and personal portfolio</p>
   
-</header>
+</div>
 
 
-  <section class="about-section">
+  <section class="about-section" style="margin-bottom: var(--spacing-xl); padding-bottom: var(--spacing-lg); border-bottom: 1px solid var(--border);">
     <h1 id="welcome-to-my-technical-blog">Welcome to my technical blog</h1>
 
 <p>A collection of thoughts on software development, technology, and continuous learning.</p>
@@ -120,7 +103,7 @@
 
 
 <section class="recent-posts">
-  <h2>Recent Articles</h2>
+  <h2 style="text-align: center; margin-bottom: var(--spacing-xl);">Latest Articles</h2>
   
   
     <div class="posts-container">
@@ -188,8 +171,6 @@
 
       
     </div>
-    
-    
   
 </section>
 
@@ -197,8 +178,31 @@
   </main>
 
   <footer>
-  <p>&copy; 2026 bvandermaas. All rights reserved.</p>
-  <p>Built with <a href="https://jekyllrb.com/" title="Jekyll" rel="noopener noreferrer" target="_blank">Jekyll</a>.</p>
+  <div class="footer-content">
+    <!-- Footer Navigation & Social Links -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--spacing-lg); flex-wrap: wrap;">
+      <nav class="footer-nav">
+        <a href="/" title="Home">Home</a>
+        <a href="/articles/" title="All Articles">Articles</a>
+        <a href="/about/" title="About">About</a>
+      </nav>
+
+      <ul class="footer-social">
+        <li>
+          <a href="https://github.com/bvandermaas" title="GitHub Profile" rel="noopener noreferrer" target="_blank">GitHub</a>
+        </li>
+        <li>
+          <a href="https://linkedin.com/in/bvandermaas" title="LinkedIn Profile" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>&copy; 2026 bvandermaas. All rights reserved.</p>
+      <p>Built with <a href="https://jekyllrb.com/" title="Jekyll" rel="noopener noreferrer" target="_blank">Jekyll</a>.</p>
+    </div>
+  </div>
 </footer>
 
 

@@ -4,10 +4,10 @@ title: "All Articles"
 permalink: /articles/
 ---
 
-<header>
-  <h1 class="page-title">{{ page.title }}</h1>
-  <p class="page-meta">Browse all articles by date</p>
-</header>
+<div class="page-header">
+  <h1>Articles</h1>
+  <p class="page-meta">Explore all published articles</p>
+</div>
 
 {% if site.posts.size > 0 %}
   <div class="posts-container">
