@@ -1,10 +1,10 @@
 ---
 layout: home
-title: "Welcome"
+title: "Cloud & AI Economics"
 ---
 
-# Welcome to my technical blog
+<!-- DRAFT: prepared for Benjamin's review. -->
 
-A collection of thoughts on software development, technology, and continuous learning.
+# Cloud & AI Economics
 
-Feel free to explore articles on various topics through the navigation menu.
+Investigating Cloud & AI Economics: FinOps Forensic Operations, token economics, model rightsizing and routing.

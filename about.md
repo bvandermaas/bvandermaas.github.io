@@ -4,40 +4,12 @@ title: "About"
 permalink: /about/
 ---
 
-## About This Blog
+<!-- DRAFT: prepared for Benjamin's review. Facts only from what Benjamin has stated; edit freely before publishing. -->
 
-**Edit this page to tell your story.** This is your space to introduce yourself and share what you're passionate about.
+## About
 
-### Who are you?
+I am Benjamin van der Maas, a Cloud FinOps manager at Johnson & Johnson and a FinOps Foundation Ambassador.
 
-Replace this text with information about yourself:
-- Your professional background
-- Your interests and expertise
-- What you enjoy writing about
-- Your goals for this blog
+This site, Cloud & AI Economics, is where I write about FinOps Forensic Operations: FinOps as an intelligence layer and a security discipline, AI and token economics, model rightsizing and routing, and the evidence underneath the bill.
 
-### Topics You Cover
-
-What kinds of content can readers expect? Some examples:
-- Software development and programming
-- Technology trends and insights
-- Project experiences and case studies
-- Learning resources and tutorials
-- Industry observations
-
-### How to Reach Out
-
-Add your contact information or social links here:
-- Email
-- LinkedIn
-- Twitter/X
-- GitHub
-- Or other platforms where you're active
-
-### About This Site
-
-This blog is built with [Jekyll](https://jekyllrb.com/), a simple and powerful static site generator. The design uses a clean, dark-themed layout optimized for reading long-form technical content.
-
----
-
-**Last updated:** {{ site.time | date: "%B %Y" }}
+Transparency over dashboards. Evidence over advocacy.

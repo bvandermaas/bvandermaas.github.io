@@ -1,9 +1,9 @@
 # Site configuration
-url: "https://bvandermaas.github.io"
+url: "https://bvandermaas.com"
 baseurl: ""
-title: "bvandermaas"
-description: "Technical blog and personal portfolio"
-author: "bvandermaas"
+title: "Cloud & AI Economics"
+description: "Investigating Cloud & AI Economics: FinOps Forensic Operations, token economics, model rightsizing and routing."
+author: "Benjamin van der Maas"
 
 # Theme and plugins
 plugins:
@@ -64,7 +64,7 @@ keep_files:
 
 # SEO
 social:
-  name: bvandermaas
+  name: Benjamin van der Maas
   links:
     - https://github.com/bvandermaas
 
