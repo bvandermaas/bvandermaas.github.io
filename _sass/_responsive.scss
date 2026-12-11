@@ -1,101 +1,123 @@
-// Responsive utilities and improvements
+// Responsive, motion and print
 
-// Smooth scrolling
 html {
   scroll-behavior: smooth;
 }
 
-// Better text rendering
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-// Image optimization
 img {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
-// Link improvements
-a {
-  &:visited {
-    color: inherit;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
   }
 }
 
-// Better focus visible handling
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+// Tablet and below: investigations stack, credibility strip stacks.
+@include respond-to("medium") {
+  .investigates-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+
+  .credibility {
+    grid-template-columns: 1fr;
+
+    .credibility-roles {
+      text-align: left;
+    }
+  }
 }
 
-// Utility classes
-.text-center {
-  text-align: center;
-}
-
-.text-muted {
-  color: var(--muted);
-}
-
-.text-accent {
-  color: var(--accent);
-}
-
-.mb-xs {
-  margin-bottom: var(--spacing-xs);
-}
-
-.mb-sm {
-  margin-bottom: var(--spacing-sm);
-}
-
-.mb-md {
-  margin-bottom: var(--spacing-md);
-}
-
-.mb-lg {
-  margin-bottom: var(--spacing-lg);
-}
-
-.mb-xl {
-  margin-bottom: var(--spacing-xl);
-}
-
-.mt-xs {
-  margin-top: var(--spacing-xs);
-}
-
-.mt-sm {
-  margin-top: var(--spacing-sm);
-}
-
-.mt-md {
-  margin-top: var(--spacing-md);
-}
-
-.mt-lg {
-  margin-top: var(--spacing-lg);
-}
-
-.mt-xl {
-  margin-top: var(--spacing-xl);
-}
-
-// Print styles
-@media print {
+// Mobile: finding rows become single column, date above title.
+@include respond-to("small") {
   body {
-    background: white;
-    color: black;
+    font-size: 16px;
+  }
+
+  .header-content {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .hero {
+    padding-top: var(--spacing-xl);
+  }
+
+  .post-card {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xs);
+
+    .post-card-date {
+      padding-top: 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+    }
+  }
+
+  .post-footer {
+    grid-template-columns: 1fr;
+
+    .nav-next {
+      text-align: left;
+    }
+  }
+
+  blockquote.evidence,
+  .evidence {
+    padding: var(--spacing-sm);
+  }
+}
+
+// Print: paper values regardless of colour scheme.
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-raised: #f2f2f2;
+    --text: #000000;
+    --muted: #333333;
+    --accent: #0e7490;
+    --border: #cccccc;
+    --accent-soft: #f2f7f8;
+  }
+
+  header.site-header,
+  footer.site-footer,
+  .skip-to-content,
+  .copy-code-btn {
+    display: none;
+  }
+
+  .content-wrapper {
+    padding: 0;
   }
 
   a {
-    color: #0000EE;
-  }
-
-  .no-print {
-    display: none;
+    color: #000000;
   }
 }

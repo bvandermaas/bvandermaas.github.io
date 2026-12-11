@@ -14,7 +14,13 @@ Citadel Securities and Ramp, [reported by TechCrunch](https://techcrunch.com/202
 
 OpenRouter, in its [State of AI 2026](https://openrouter.ai/state-of-ai/2026), over a longer window: paid tokens up 52 times from January to late November, paid spend up 8.4 times, average price per token down 84%. Since early October, spend has lagged token growth.
 
-Different samples, different periods, so do not add them together. One is card spend across businesses on Ramp. The other is traffic through a single API that routes to dozens of labs. Neither is the whole market. But when two independent samples point the same way, it is worth asking what is actually moving underneath.
+Different samples, different periods, so do not add them together.
+
+> Token consumption up 89% since late July, spending flat, average price per token down 47%. Over a longer window: paid tokens up 52 times, paid spend up 8.4 times, average price per token down 84%.
+>
+> Sources: Citadel Securities / Ramp via TechCrunch, 9 December 2026; OpenRouter State of AI 2026.
+{: .evidence}
+ One is card spend across businesses on Ramp. The other is traffic through a single API that routes to dozens of labs. Neither is the whole market. But when two independent samples point the same way, it is worth asking what is actually moving underneath.
 
 ## Jevons is doing a lot of heavy lifting
 

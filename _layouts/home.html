@@ -2,22 +2,42 @@
 layout: default
 ---
 
-<div class="page-header">
-  <h1>{{ site.title }}</h1>
-  {% if site.description %}
-    <p class="page-meta">{{ site.description }}</p>
-  {% endif %}
-</div>
+<section class="hero">
+  <p class="kicker">{{ page.kicker }}</p>
+  <h1>{{ page.hero_title }}</h1>
+  <p class="hero-positioning">{{ page.hero_positioning }}</p>
+  <p class="hero-meta">
+    <span>{{ site.author }}</span>
+    <span class="separator" aria-hidden="true">//</span>
+    <span>Cloud FinOps manager, Johnson &amp; Johnson</span>
+    <span class="separator" aria-hidden="true">//</span>
+    <span>FinOps Foundation Ambassador</span>
+  </p>
+</section>
 
-{% if page.content != blank and page.content != "" %}
-  <section class="about-section" style="margin-bottom: var(--spacing-xl); padding-bottom: var(--spacing-lg); border-bottom: 1px solid var(--border);">
-    {{ content }}
-  </section>
-{% endif %}
+<section class="investigates" aria-labelledby="investigates-heading">
+  <h2 class="section-heading" id="investigates-heading">What I investigate</h2>
+  <div class="investigates-grid">
+    <div class="investigates-item">
+      <span class="investigates-index">01</span>
+      <h3>FinOps Forensic Operations</h3>
+      <p>FinOps as an intelligence layer and a security discipline: observability, anomaly detection, and investigation of what the bill is actually saying.</p>
+    </div>
+    <div class="investigates-item">
+      <span class="investigates-index">02</span>
+      <h3>AI and token economics</h3>
+      <p>What a token costs, what drives that cost, and why volume and money have decoupled. Price, mix, cache behaviour and value, separated.</p>
+    </div>
+    <div class="investigates-item">
+      <span class="investigates-index">03</span>
+      <h3>Model rightsizing and routing</h3>
+      <p>Matching model capability to the work, with the same diligence as VM rightsizing — and asking whether the quality bar is audited at all.</p>
+    </div>
+  </div>
+</section>
 
-<section class="recent-posts">
-  <h2 style="text-align: center; margin-bottom: var(--spacing-xl);">Latest Articles</h2>
-  
+<section class="findings" aria-labelledby="findings-heading">
+  <h2 class="section-heading" id="findings-heading">Latest findings</h2>
   {% if site.posts.size > 0 %}
     <div class="posts-container">
       {% for post in site.posts limit: 10 %}
@@ -25,9 +45,18 @@ layout: default
       {% endfor %}
     </div>
   {% else %}
-    <div class="empty-state">
-      <h2>No articles published yet</h2>
-      <p>Check back soon for new content!</p>
-    </div>
+    <p class="empty-state">No articles published yet.</p>
   {% endif %}
+</section>
+
+<section class="credibility" aria-labelledby="about-heading">
+  <div>
+    <h2 id="about-heading">Evidence over advocacy.</h2>
+    <p>I am Benjamin van der Maas. This is where I write about the evidence underneath the bill: transparency over dashboards, decomposition over totals, and what the extra tokens actually bought.</p>
+  </div>
+  <p class="credibility-roles">
+    <span>Cloud FinOps manager</span>
+    <span>Johnson &amp; Johnson</span>
+    <span>FinOps Foundation Ambassador</span>
+  </p>
 </section>

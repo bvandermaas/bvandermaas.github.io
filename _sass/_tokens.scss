@@ -1,59 +1,83 @@
-// Color tokens - Monokai Charcoal (Purple variant)
-$bg: #000C18;
-$surface: #111827;
-$surface-raised: #1B2433;
-$text: #F8F8F2;
-$muted: #A9B1C3;
-$accent: #AE81FF;
-$pink: #F92672;
-$green: #A6E22E;
-$yellow: #E6DB74;
-$cyan: #66D9EF;
-$orange: #FD971F;
-$border: #344054;
+// Design tokens — research-lab editorial
+// One accent only: a cold instrument cyan. It reads as measurement and
+// telemetry rather than gaming purple, and it holds up in a business
+// context. The old Monokai rainbow survives only inside code blocks,
+// where syntax colour is functional, not decorative.
+$bg: #090e13;
+$surface: #0f161e;
+$surface-raised: #16202b;
+$text: #edf2f5;
+$muted: #a7b4bf;
+$accent: #6ee7e0;
+$on-accent: #04201e;
+$border: #26313d;
 
-// CSS Custom Properties for easy runtime customization
+// Code-only syntax colours (never used in UI chrome)
+$code-pink: #f92672;
+$code-green: #a6e22e;
+$code-yellow: #e6db74;
+$code-cyan: #66d9ef;
+$code-orange: #fd971f;
+$code-purple: #ae81ff;
+
 :root {
+  color-scheme: dark;
   --bg: #{$bg};
   --surface: #{$surface};
   --surface-raised: #{$surface-raised};
   --text: #{$text};
   --muted: #{$muted};
   --accent: #{$accent};
-  --pink: #{$pink};
-  --green: #{$green};
-  --yellow: #{$yellow};
-  --cyan: #{$cyan};
-  --orange: #{$orange};
+  --on-accent: #{$on-accent};
   --border: #{$border};
+  --accent-soft: rgba(110, 231, 224, 0.08);
+  --shadow: rgba(0, 0, 0, 0.35);
 
-  // Typography
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, "Courier New", monospace;
-  --line-height: 1.7;
-  --line-height-tight: 1.4;
+  // Typography: serif display for editorial authority, sans for reading,
+  // mono for labels, dates and evidence markers.
+  --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas,
+    "Courier New", monospace;
+  --line-height: 1.75;
+  --line-height-tight: 1.25;
 
   // Sizing
-  --sidebar-width: 280px;
-  --content-max-width: 800px;
-  --mobile-breakpoint: 1024px;
+  --content-max-width: 1080px;
+  --reading-max-width: 760px;
   --spacing-xs: 0.5rem;
   --spacing-sm: 1rem;
   --spacing-md: 1.5rem;
   --spacing-lg: 2rem;
   --spacing-xl: 3rem;
+  --spacing-2xl: 4.5rem;
 
-  // Transitions
   --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-// Responsive breakpoints
+// Light mode: same structure, paper-and-ink values. Accent darkens to
+// keep AA contrast on a light background.
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f7f8f7;
+    --surface: #ffffff;
+    --surface-raised: #eef2f1;
+    --text: #14202a;
+    --muted: #4d5d69;
+    --accent: #0e7490;
+    --on-accent: #ffffff;
+    --border: #d4dddc;
+    --accent-soft: rgba(14, 116, 144, 0.07);
+    --shadow: rgba(20, 32, 42, 0.08);
+  }
+}
+
 $breakpoint-sm: 640px;
 $breakpoint-md: 768px;
 $breakpoint-lg: 1024px;
-$breakpoint-xl: 1280px;
 
-// Mixins for media queries
 @mixin respond-to($breakpoint) {
   @if $breakpoint == "small" {
     @media (max-width: #{$breakpoint-sm}) {
@@ -67,28 +91,20 @@ $breakpoint-xl: 1280px;
     @media (min-width: #{$breakpoint-lg}) {
       @content;
     }
-  } @else if $breakpoint == "xl" {
-    @media (min-width: #{$breakpoint-xl}) {
-      @content;
-    }
   }
 }
 
-// Focus and hover states
 @mixin focus-ring {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
   border-radius: 2px;
 }
 
-@mixin hover-state {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  transition: color var(--transition);
-
-  &:visited {
-    color: $accent;
-  }
+// Small mono label used for kickers, section markers and evidence tags.
+@mixin label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }

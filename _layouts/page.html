@@ -2,10 +2,14 @@
 layout: default
 ---
 
-<article>
-  <div class="page-header">
+<article class="page">
+  <header class="page-header">
+    <p class="kicker">{{ site.title }}</p>
     <h1>{{ page.title }}</h1>
-  </div>
+    {% if page.description %}
+      <p class="page-meta">{{ page.description }}</p>
+    {% endif %}
+  </header>
 
   <div class="post-content">
     {{ content }}

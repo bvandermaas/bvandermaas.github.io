@@ -1,57 +1,48 @@
-// Typography styles
+// Typography — editorial reading, exhibits for numbers
 h1, h2, h3, h4, h5, h6 {
-  margin: var(--spacing-lg) 0 var(--spacing-sm) 0;
+  margin: var(--spacing-xl) 0 var(--spacing-sm);
   font-weight: 700;
   line-height: var(--line-height-tight);
   color: var(--text);
 }
 
-h1 {
-  font-size: 2rem;
-}
+.post-content {
+  h2 {
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+    margin-top: var(--spacing-2xl);
+  }
 
-h2 {
-  font-size: 1.75rem;
-  border-bottom: 2px solid var(--border);
-  padding-bottom: var(--spacing-sm);
-}
+  h3 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+  }
 
-h3 {
-  font-size: 1.5rem;
-}
+  h4 {
+    font-size: 1.1rem;
+  }
 
-h4 {
-  font-size: 1.25rem;
-}
-
-h5 {
-  font-size: 1.125rem;
-}
-
-h6 {
-  font-size: 1rem;
-  color: var(--muted);
+  // Lead paragraph carries the finding.
+  > p:first-of-type {
+    font-size: 1.15rem;
+    line-height: 1.65;
+  }
 }
 
 p {
-  margin: 0 0 var(--spacing-md) 0;
+  margin: 0 0 var(--spacing-md);
   line-height: var(--line-height);
 }
 
 a {
   color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: all var(--transition);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
 
   &:hover {
-    text-decoration: underline;
     text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-  }
-
-  &:visited {
-    color: $accent;
   }
 
   &:focus-visible {
@@ -59,14 +50,15 @@ a {
   }
 }
 
+// Strong and emphasis stay ink-coloured. Colour is reserved for
+// links, labels and evidence markers so it keeps its meaning.
 strong {
   font-weight: 700;
-  color: var(--accent);
+  color: var(--text);
 }
 
 em {
   font-style: italic;
-  color: $cyan;
 }
 
 small {
@@ -74,15 +66,14 @@ small {
   color: var(--muted);
 }
 
-// Lists
 ul, ol {
-  margin: 0 0 var(--spacing-md) 0;
+  margin: 0 0 var(--spacing-md);
   padding-left: var(--spacing-lg);
   line-height: var(--line-height);
 }
 
 ul ul, ol ol, ul ol, ol ul {
-  margin-top: var(--spacing-sm);
+  margin-top: var(--spacing-xs);
   margin-bottom: 0;
 }
 
@@ -92,7 +83,6 @@ li {
 
 dt {
   font-weight: 700;
-  color: var(--accent);
   margin-top: var(--spacing-md);
 }
 
@@ -102,25 +92,30 @@ dd {
   color: var(--muted);
 }
 
-// Blockquote
+// Plain blockquote: a quotation.
 blockquote {
-  margin: var(--spacing-md) 0;
-  padding-left: var(--spacing-md);
-  border-left: 4px solid var(--accent);
+  margin: var(--spacing-lg) 0;
+  padding: var(--spacing-xs) 0 var(--spacing-xs) var(--spacing-md);
+  border-left: 3px solid var(--border);
   color: var(--muted);
-  font-style: italic;
-  line-height: var(--line-height);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.6;
 
   p {
-    margin: 0;
+    margin: 0 0 var(--spacing-sm);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
 
   cite {
     display: block;
     margin-top: var(--spacing-sm);
+    font-family: var(--font-sans);
     font-style: normal;
     font-size: 0.875rem;
-    color: var(--muted);
 
     &::before {
       content: "— ";
@@ -128,56 +123,115 @@ blockquote {
   }
 }
 
-// Horizontal rule
-hr {
-  border: none;
-  height: 1px;
-  background-color: var(--border);
-  margin: var(--spacing-xl) 0;
+// Evidence callout: an exhibit, not a quote. Use in Markdown with
+// kramdown IAL on a blockquote:
+//
+//   > **Evidence:** token consumption up 89%, spend flat.
+//   > Source: Citadel Securities / Ramp via TechCrunch, 9 Dec 2026.
+//   {: .evidence}
+blockquote.evidence,
+.evidence {
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  padding: var(--spacing-md);
+  margin: var(--spacing-lg) 0;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  color: var(--text);
+
+  &::before {
+    @include label;
+    content: "Exhibit";
+    display: block;
+    color: var(--accent);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  p {
+    margin: 0 0 var(--spacing-sm);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
 }
 
-// Table
+// Source line under a table, figure or callout:
+//   Source: OpenRouter State of AI 2026.
+//   {: .source}
+.source {
+  @include label;
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin-top: calc(-1 * var(--spacing-sm));
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: var(--spacing-2xl) 0;
+}
+
+// Tables are exhibits: ruled, mono numerals, quiet header.
 table {
   width: 100%;
-  margin: var(--spacing-md) 0;
+  margin: var(--spacing-lg) 0;
   border-collapse: collapse;
+  border-top: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
   font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  display: block;
+  overflow-x: auto;
 
   th {
-    background-color: var(--surface-raised);
-    color: var(--accent);
-    font-weight: 700;
+    @include label;
+    color: var(--muted);
     text-align: left;
     padding: var(--spacing-sm);
-    border-bottom: 2px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
   }
 
   td {
     padding: var(--spacing-sm);
     border-bottom: 1px solid var(--border);
     color: var(--text);
+    vertical-align: top;
   }
 
-  tr:hover {
-    background-color: rgba($accent, 0.05);
+  tbody tr:last-child td {
+    border-bottom: none;
   }
+
+  tbody tr:hover {
+    background-color: var(--accent-soft);
+  }
+
+  // Right-align numeric columns when authors mark them in Markdown
+  // with the usual :---: / ---: alignment, which kramdown renders
+  // as inline text-align styles; nothing extra needed here.
 }
 
-// Abbreviation
+caption {
+  @include label;
+  color: var(--muted);
+  text-align: left;
+  padding-bottom: var(--spacing-sm);
+}
+
 abbr {
-  border-bottom: 1px dotted var(--border);
+  border-bottom: 1px dotted var(--muted);
   cursor: help;
 }
 
-// Mark
 mark {
-  background-color: rgba($yellow, 0.2);
-  color: $yellow;
-  padding: 2px 4px;
-  border-radius: 2px;
+  background-color: var(--accent-soft);
+  color: var(--text);
+  padding: 1px 4px;
 }
 
-// Superscript and subscript
 sup, sub {
   font-size: 0.75em;
   line-height: 0;
@@ -193,81 +247,47 @@ sub {
   bottom: -0.25em;
 }
 
-// Meta information (dates, categories, etc)
-.post-meta {
-  font-size: 0.875rem;
+// Footnotes (kramdown)
+.footnotes {
+  margin-top: var(--spacing-2xl);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
   color: var(--muted);
-  margin-bottom: var(--spacing-md);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-sm);
 
-  span {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-xs);
-
-    &::before {
-      content: "•";
-      margin-right: var(--spacing-xs);
-    }
-
-    &:first-child::before {
-      content: "";
-      margin-right: 0;
-    }
+  ol {
+    padding-left: var(--spacing-md);
   }
 }
 
-// Reading time and estimates
-.reading-time {
-  font-size: 0.75rem;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 600;
+a.footnote {
+  font-family: var(--font-mono);
+  font-size: 0.75em;
+  text-decoration: none;
 }
 
-// Inline code
 code {
   font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-size: 0.88em;
   background-color: var(--surface-raised);
-  color: $yellow;
+  color: var(--text);
   padding: 2px 6px;
   border-radius: 3px;
-  line-height: 1.4;
 }
 
-// Keyboard input
 kbd {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   background-color: var(--surface-raised);
   border: 1px solid var(--border);
+  border-bottom-width: 2px;
   border-radius: 3px;
-  padding: 3px 6px;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+  padding: 2px 6px;
   color: var(--text);
 }
 
-// Utility classes
-.text-muted {
-  color: var(--muted);
-}
-
-.text-accent {
-  color: var(--accent);
-}
-
-.text-center {
-  text-align: center;
-}
-
-.text-right {
-  text-align: right;
-}
-
-.text-left {
-  text-align: left;
-}
+.text-muted { color: var(--muted); }
+.text-accent { color: var(--accent); }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-left { text-align: left; }

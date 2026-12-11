@@ -2,52 +2,47 @@
 layout: default
 ---
 
-<article>
-  <div class="post-header">
-    <h1>{{ page.title }}</h1>
-    
-    <div class="post-meta">
-      <span class="post-date">
-        <time datetime="{{ page.date | date_to_xmlschema }}">
-          {{ page.date | date: "%B %d, %Y" }}
-        </time>
-      </span>
-      
-      {% if page.categories.size > 0 %}
-        <span class="post-categories">
-          {% for category in page.categories %}
-            {{ category }}{% unless forloop.last %}, {% endunless %}
-          {% endfor %}
-        </span>
-      {% endif %}
-
-      <span class="reading-time"></span>
-    </div>
-
-    {% if page.tags.size > 0 %}
-      <div class="post-tags">
-        {% for tag in page.tags %}
-          <span class="tag">#{{ tag }}</span>
-        {% endfor %}
-      </div>
+<article class="post">
+  <header class="post-header">
+    {% if page.categories.size > 0 %}
+      <p class="kicker">{{ page.categories | join: " / " }}</p>
     {% endif %}
-  </div>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}
+      <p class="post-description">{{ page.description }}</p>
+    {% endif %}
+    <p class="post-meta">
+      <span>{{ site.author }}</span>
+      <span class="separator" aria-hidden="true">//</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %B %Y" }}</time>
+      <span class="separator" aria-hidden="true">//</span>
+      <span class="reading-time"></span>
+    </p>
+    {% if page.tags.size > 0 %}
+      <ul class="post-tags" aria-label="Tags">
+        {% for tag in page.tags %}
+          <li><span class="tag">{{ tag }}</span></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </header>
 
   <div class="post-content">
     {{ content }}
   </div>
 
   <footer class="post-footer">
-    {% if page.previous.url %}
-      <div class="nav-prev">
-        <a href="{{ page.previous.url | relative_url }}" title="Previous: {{ page.previous.title }}">&larr; {{ page.previous.title }}</a>
-      </div>
-    {% endif %}
-
-    {% if page.next.url %}
-      <div class="nav-next">
-        <a href="{{ page.next.url | relative_url }}" title="Next: {{ page.next.title }}">{{ page.next.title }} &rarr;</a>
-      </div>
-    {% endif %}
+    <div class="nav-prev">
+      {% if page.previous.url %}
+        <span class="nav-label">Previous finding</span>
+        <a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>
+      {% endif %}
+    </div>
+    <div class="nav-next">
+      {% if page.next.url %}
+        <span class="nav-label">Next finding</span>
+        <a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>
+      {% endif %}
+    </div>
   </footer>
 </article>
