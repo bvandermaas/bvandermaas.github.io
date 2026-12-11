@@ -1,4 +1,4 @@
-// Typography — editorial reading, exhibits for numbers
+// Typography — manuscript margins, exhibits for numbers
 h1, h2, h3, h4, h5, h6 {
   margin: var(--spacing-xl) 0 var(--spacing-sm);
   font-weight: 700;
@@ -22,10 +22,22 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 1.1rem;
   }
 
-  // Lead paragraph carries the finding.
+  // Reading text is serif, like the books on the shelf.
+  font-family: var(--font-serif);
+
+  // Lead paragraph carries the finding, with an inked initial.
   > p:first-of-type {
-    font-size: 1.15rem;
-    line-height: 1.65;
+    font-size: 1.18rem;
+    line-height: 1.68;
+
+    &::first-letter {
+      font-size: 2.6em;
+      line-height: 0.85;
+      float: left;
+      padding: 0.05em 0.12em 0 0;
+      color: var(--rust);
+      font-weight: 700;
+    }
   }
 }
 
@@ -36,8 +48,10 @@ p {
 
 a {
   color: var(--accent);
+  // Hand-drawn underline: offset, slightly irregular weight on hover.
   text-decoration: underline;
   text-decoration-thickness: 1px;
+  text-decoration-color: var(--rust);
   text-underline-offset: 3px;
   transition: color var(--transition);
 
@@ -94,13 +108,15 @@ dd {
 
 // Plain blockquote: a quotation.
 blockquote {
-  margin: var(--spacing-lg) 0;
+  // Marginalia: an italic note in the margin of the manuscript.
+  margin: var(--spacing-lg) 0 var(--spacing-lg) var(--spacing-md);
   padding: var(--spacing-xs) 0 var(--spacing-xs) var(--spacing-md);
-  border-left: 3px solid var(--border);
+  border-left: 1px solid var(--rust);
   color: var(--muted);
   font-family: var(--font-serif);
-  font-size: 1.1rem;
-  line-height: 1.6;
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.65;
 
   p {
     margin: 0 0 var(--spacing-sm);
@@ -131,9 +147,17 @@ blockquote {
 //   {: .evidence}
 blockquote.evidence,
 .evidence {
-  background-color: var(--accent-soft);
+  // An index card tucked into the book: ruled, squared, labelled.
+  background-color: var(--surface);
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 27px,
+    var(--accent-soft) 27px 28px
+  );
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
+  border-top: 3px solid var(--rust);
+  box-shadow: 0 2px 10px var(--shadow);
+  font-style: normal;
   padding: var(--spacing-md);
   margin: var(--spacing-lg) 0;
   font-family: var(--font-sans);
@@ -144,7 +168,7 @@ blockquote.evidence,
     @include label;
     content: "Exhibit";
     display: block;
-    color: var(--accent);
+    color: var(--rust);
     margin-bottom: var(--spacing-sm);
   }
 
@@ -169,8 +193,14 @@ blockquote.evidence,
 
 hr {
   border: none;
-  border-top: 1px solid var(--border);
   margin: var(--spacing-2xl) 0;
+  text-align: center;
+
+  &::after {
+    content: "\2766";
+    color: var(--rust);
+    font-size: 1rem;
+  }
 }
 
 // Tables are exhibits: ruled, mono numerals, quiet header.
@@ -178,8 +208,8 @@ table {
   width: 100%;
   margin: var(--spacing-lg) 0;
   border-collapse: collapse;
-  border-top: 2px solid var(--text);
-  border-bottom: 2px solid var(--text);
+  border-top: 3px double var(--text);
+  border-bottom: 3px double var(--text);
   font-size: 0.95rem;
   font-variant-numeric: tabular-nums;
   display: block;
@@ -272,7 +302,7 @@ code {
   background-color: var(--surface-raised);
   color: var(--text);
   padding: 2px 6px;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 kbd {

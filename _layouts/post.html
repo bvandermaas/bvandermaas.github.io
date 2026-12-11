@@ -13,9 +13,9 @@ layout: default
     {% endif %}
     <p class="post-meta">
       <span>{{ site.author }}</span>
-      <span class="separator" aria-hidden="true">//</span>
+      <span class="separator" aria-hidden="true">&middot;</span>
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %B %Y" }}</time>
-      <span class="separator" aria-hidden="true">//</span>
+      <span class="separator" aria-hidden="true">&middot;</span>
       <span class="reading-time"></span>
     </p>
     {% if page.tags.size > 0 %}

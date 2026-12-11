@@ -1,11 +1,11 @@
-// Code blocks: the one place the Monokai rainbow remains, because
-// syntax colour is functional here. Blocks stay dark in light mode
-// so token contrast does not change with the colour scheme.
+// Code blocks: sepia ink on espresso, in both colour schemes, like
+// a dark panelled inset in the page. Syntax colours come from the
+// wardrobe — rust, olive, brass, tobacco, faded denim.
 pre {
-  background-color: #0f161e;
-  color: #edf2f5;
+  background-color: #2b211c;
+  color: $code-cream;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 2px;
   padding: var(--spacing-md);
   overflow-x: auto;
   margin: var(--spacing-md) 0;
@@ -14,7 +14,7 @@ pre {
 
   code {
     background-color: transparent;
-    color: #edf2f5;
+    color: $code-cream;
     padding: 0;
     font-family: var(--font-mono);
     font-size: inherit;
@@ -25,10 +25,10 @@ pre {
 
 // Rouge syntax highlighting classes
 .highlight {
-  background-color: #0f161e;
-  color: #edf2f5;
+  background-color: #2b211c;
+  color: $code-cream;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 2px;
   padding: var(--spacing-md);
   overflow-x: auto;
   margin: var(--spacing-md) 0;
@@ -36,77 +36,77 @@ pre {
   font-size: 0.9rem;
 
   // General token colors
-  .c  { color: $code-orange; font-style: italic; } // Comment
-  .err { color: $code-pink; } // Error
-  .k  { color: $code-pink; font-weight: 600; } // Keyword
-  .l  { color: $code-green; } // Literal
-  .n  { color: #edf2f5; } // Name
-  .o  { color: $code-pink; } // Operator
-  .p  { color: #edf2f5; } // Punctuation
-  .cm { color: $code-orange; font-style: italic; } // Comment.Multiline
-  .cp { color: $code-pink; font-weight: 600; } // Comment.Preproc
-  .c1 { color: $code-orange; font-style: italic; } // Comment.Single
-  .cs { color: $code-orange; font-weight: 600; font-style: italic; } // Comment.Special
+  .c  { color: $code-tobacco; font-style: italic; } // Comment
+  .err { color: $code-rust; } // Error
+  .k  { color: $code-rust; font-weight: 600; } // Keyword
+  .l  { color: $code-olive; } // Literal
+  .n  { color: $code-cream; } // Name
+  .o  { color: $code-rust; } // Operator
+  .p  { color: $code-cream; } // Punctuation
+  .cm { color: $code-tobacco; font-style: italic; } // Comment.Multiline
+  .cp { color: $code-rust; font-weight: 600; } // Comment.Preproc
+  .c1 { color: $code-tobacco; font-style: italic; } // Comment.Single
+  .cs { color: $code-tobacco; font-weight: 600; font-style: italic; } // Comment.Special
 
-  .gd { background-color: rgba($code-pink, 0.15); color: $code-pink; } // Generic.Deleted
+  .gd { background-color: rgba($code-rust, 0.15); color: $code-rust; } // Generic.Deleted
   .ge { font-style: italic; } // Generic.Emph
-  .gr { color: $code-pink; } // Generic.Error
-  .gh { color: $code-cyan; font-weight: 600; } // Generic.Heading
-  .gi { background-color: rgba($code-green, 0.15); color: $code-green; } // Generic.Inserted
-  .go { color: #a7b4bf; } // Generic.Output
-  .gp { color: #a7b4bf; } // Generic.Prompt
+  .gr { color: $code-rust; } // Generic.Error
+  .gh { color: $code-denim; font-weight: 600; } // Generic.Heading
+  .gi { background-color: rgba($code-olive, 0.15); color: $code-olive; } // Generic.Inserted
+  .go { color: $code-muted; } // Generic.Output
+  .gp { color: $code-muted; } // Generic.Prompt
   .gs { font-weight: 600; } // Generic.Strong
-  .gu { color: $code-cyan; font-weight: 600; } // Generic.Subheading
-  .gt { color: $code-pink; } // Generic.Traceback
-  .kc { color: $code-pink; font-weight: 600; } // Keyword.Constant
-  .kd { color: $code-pink; font-weight: 600; } // Keyword.Declaration
-  .kn { color: $code-pink; font-weight: 600; } // Keyword.Namespace
-  .kp { color: $code-pink; font-weight: 600; } // Keyword.Pseudo
-  .kr { color: $code-pink; font-weight: 600; } // Keyword.Reserved
-  .kt { color: $code-cyan; } // Keyword.Type
-  .ld { color: $code-green; } // Literal.Date
-  .m  { color: $code-green; } // Literal.Number
-  .s  { color: $code-yellow; } // Literal.String
-  .na { color: $code-green; } // Name.Attribute
-  .nb { color: $code-cyan; } // Name.Builtin
-  .nc { color: $code-cyan; } // Name.Class
-  .no { color: $code-pink; } // Name.Constant
-  .nd { color: $code-cyan; } // Name.Decorator
-  .ni { color: $code-pink; } // Name.Entity
-  .ne { color: $code-pink; } // Name.Exception
-  .nf { color: $code-green; } // Name.Function
-  .nl { color: #edf2f5; } // Name.Label
-  .nn { color: #edf2f5; } // Name.Namespace
-  .nx { color: $code-green; } // Name.Other
-  .py { color: #edf2f5; } // Name.Property
-  .nt { color: $code-pink; } // Name.Tag
-  .nv { color: #edf2f5; } // Name.Variable
-  .ow { color: $code-pink; font-weight: 600; } // Operator.Word
-  .w  { color: #edf2f5; } // Text.Whitespace
-  .mb { color: $code-green; font-weight: 600; } // Number.Bin
-  .mf { color: $code-green; } // Number.Float
-  .mh { color: $code-green; } // Number.Hex
-  .mi { color: $code-green; } // Number.Integer
-  .mo { color: $code-green; } // Number.Oct
-  .sa { color: $code-yellow; } // String.Affix
-  .sb { color: $code-yellow; } // String.Backtick
-  .sc { color: $code-yellow; } // String.Char
-  .sd { color: $code-yellow; } // String.Doc
-  .s1 { color: $code-yellow; } // String.Single
-  .s2 { color: $code-yellow; } // String.Double
-  .se { color: $code-green; } // String.Escape
-  .sh { color: $code-yellow; } // String.Heredoc
-  .si { color: $code-yellow; } // String.Interpol
-  .sx { color: $code-yellow; } // String.Other
-  .sr { color: $code-yellow; } // String.Regex
-  .ss { color: $code-yellow; } // String.Symbol
-  .bp { color: $code-cyan; } // Name.Builtin.Pseudo
-  .fm { color: $code-green; } // Name.Function.Magic
-  .vc { color: #edf2f5; } // Name.Variable.Class
-  .vg { color: #edf2f5; } // Name.Variable.Global
-  .vi { color: #edf2f5; } // Name.Variable.Instance
-  .vm { color: #edf2f5; } // Name.Variable.Magic
-  .il { color: $code-green; } // Literal.Number.Integer.Long
+  .gu { color: $code-denim; font-weight: 600; } // Generic.Subheading
+  .gt { color: $code-rust; } // Generic.Traceback
+  .kc { color: $code-rust; font-weight: 600; } // Keyword.Constant
+  .kd { color: $code-rust; font-weight: 600; } // Keyword.Declaration
+  .kn { color: $code-rust; font-weight: 600; } // Keyword.Namespace
+  .kp { color: $code-rust; font-weight: 600; } // Keyword.Pseudo
+  .kr { color: $code-rust; font-weight: 600; } // Keyword.Reserved
+  .kt { color: $code-denim; } // Keyword.Type
+  .ld { color: $code-olive; } // Literal.Date
+  .m  { color: $code-olive; } // Literal.Number
+  .s  { color: $code-brass; } // Literal.String
+  .na { color: $code-olive; } // Name.Attribute
+  .nb { color: $code-denim; } // Name.Builtin
+  .nc { color: $code-denim; } // Name.Class
+  .no { color: $code-rust; } // Name.Constant
+  .nd { color: $code-denim; } // Name.Decorator
+  .ni { color: $code-rust; } // Name.Entity
+  .ne { color: $code-rust; } // Name.Exception
+  .nf { color: $code-olive; } // Name.Function
+  .nl { color: $code-cream; } // Name.Label
+  .nn { color: $code-cream; } // Name.Namespace
+  .nx { color: $code-olive; } // Name.Other
+  .py { color: $code-cream; } // Name.Property
+  .nt { color: $code-rust; } // Name.Tag
+  .nv { color: $code-cream; } // Name.Variable
+  .ow { color: $code-rust; font-weight: 600; } // Operator.Word
+  .w  { color: $code-cream; } // Text.Whitespace
+  .mb { color: $code-olive; font-weight: 600; } // Number.Bin
+  .mf { color: $code-olive; } // Number.Float
+  .mh { color: $code-olive; } // Number.Hex
+  .mi { color: $code-olive; } // Number.Integer
+  .mo { color: $code-olive; } // Number.Oct
+  .sa { color: $code-brass; } // String.Affix
+  .sb { color: $code-brass; } // String.Backtick
+  .sc { color: $code-brass; } // String.Char
+  .sd { color: $code-brass; } // String.Doc
+  .s1 { color: $code-brass; } // String.Single
+  .s2 { color: $code-brass; } // String.Double
+  .se { color: $code-olive; } // String.Escape
+  .sh { color: $code-brass; } // String.Heredoc
+  .si { color: $code-brass; } // String.Interpol
+  .sx { color: $code-brass; } // String.Other
+  .sr { color: $code-brass; } // String.Regex
+  .ss { color: $code-brass; } // String.Symbol
+  .bp { color: $code-denim; } // Name.Builtin.Pseudo
+  .fm { color: $code-olive; } // Name.Function.Magic
+  .vc { color: $code-cream; } // Name.Variable.Class
+  .vg { color: $code-cream; } // Name.Variable.Global
+  .vi { color: $code-cream; } // Name.Variable.Instance
+  .vm { color: $code-cream; } // Name.Variable.Magic
+  .il { color: $code-olive; } // Literal.Number.Integer.Long
 }
 
 // Code block wrapper for copy button
@@ -123,7 +123,7 @@ pre {
   position: absolute;
   top: var(--spacing-xs);
   right: var(--spacing-xs);
-  background-color: #16202b;
+  background-color: #372a22;
   color: var(--accent);
   border: 1px solid var(--border);
   padding: var(--spacing-xs) var(--spacing-sm);
@@ -137,7 +137,7 @@ pre {
   opacity: 0;
 
   &:hover {
-    background-color: #1d2a38;
+    background-color: #453628;
     border-color: var(--accent);
     color: var(--accent);
   }
@@ -147,9 +147,9 @@ pre {
   }
 
   &.copied {
-    background-color: rgba($code-green, 0.2);
-    color: $code-green;
-    border-color: $code-green;
+    background-color: rgba($code-olive, 0.2);
+    color: $code-olive;
+    border-color: $code-olive;
   }
 }
 
@@ -168,30 +168,30 @@ pre {
 // Diff highlighting (for showing changes)
 .diff {
   .addition, .add {
-    background-color: rgba($code-green, 0.15);
-    color: $code-green;
+    background-color: rgba($code-olive, 0.15);
+    color: $code-olive;
   }
 
   .deletion, .del {
-    background-color: rgba($code-pink, 0.15);
-    color: $code-pink;
+    background-color: rgba($code-rust, 0.15);
+    color: $code-rust;
   }
 
   .change {
-    background-color: rgba($code-yellow, 0.15);
-    color: $code-yellow;
+    background-color: rgba($code-brass, 0.15);
+    color: $code-brass;
   }
 }
 
 // Inline diff
 .inline-diff {
   .added {
-    background-color: rgba($code-green, 0.15);
-    color: $code-green;
+    background-color: rgba($code-olive, 0.15);
+    color: $code-olive;
   }
 
   .removed {
-    background-color: rgba($code-pink, 0.15);
-    color: $code-pink;
+    background-color: rgba($code-rust, 0.15);
+    color: $code-rust;
   }
 }

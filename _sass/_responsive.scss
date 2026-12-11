@@ -98,12 +98,13 @@ img {
   :root {
     --bg: #ffffff;
     --surface: #ffffff;
-    --surface-raised: #f2f2f2;
-    --text: #000000;
-    --muted: #333333;
-    --accent: #0e7490;
-    --border: #cccccc;
-    --accent-soft: #f2f7f8;
+    --surface-raised: #f4efe4;
+    --text: #2b211c;
+    --muted: #4a3a2e;
+    --accent: #7a4a2b;
+    --rust: #8a3b2a;
+    --border: #c9b99b;
+    --accent-soft: #f4efe4;
   }
 
   header.site-header,
@@ -118,6 +119,10 @@ img {
   }
 
   a {
-    color: #000000;
+    color: #2b211c;
+  }
+
+  body {
+    background-image: none;
   }
 }

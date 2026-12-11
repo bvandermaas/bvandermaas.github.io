@@ -1,24 +1,31 @@
-// Design tokens — research-lab editorial
-// One accent only: a cold instrument cyan. It reads as measurement and
-// telemetry rather than gaming purple, and it holds up in a business
-// context. The old Monokai rainbow survives only inside code blocks,
-// where syntax colour is functional, not decorative.
-$bg: #090e13;
-$surface: #0f161e;
-$surface-raised: #16202b;
-$text: #edf2f5;
-$muted: #a7b4bf;
-$accent: #6ee7e0;
-$on-accent: #04201e;
-$border: #26313d;
+// Design tokens — soft dark academia, grown up.
+// Warm heritage menswear translated to a reading room: espresso,
+// tobacco, rust, olive and oatmeal on aged paper, with faded denim
+// as the one cool counterpoint. Dark mode is a panelled room at
+// night (espresso-brown, never blue-black); light mode is aged
+// paper. No neon, nothing glossy, no gothic costume.
+$bg: #211915;
+$surface: #2b211c;
+$surface-raised: #372a22;
+$text: #f1e9da;
+$muted: #c9b99b;
+$accent: #d29b6c;        // tobacco, lightened for dark ground
+$on-accent: #2b211c;
+$border: #4a3a2e;
+$rust: #d08a6b;
+$olive: #b0ae8e;
+$denim: #8fa3b0;
+$brass: #c9a227;
 
-// Code-only syntax colours (never used in UI chrome)
-$code-pink: #f92672;
-$code-green: #a6e22e;
-$code-yellow: #e6db74;
-$code-cyan: #66d9ef;
-$code-orange: #fd971f;
-$code-purple: #ae81ff;
+// Code syntax: sepia ink on espresso, drawn from the same wardrobe
+// (tobacco, rust, olive, brass, faded denim) instead of a rainbow.
+$code-rust: #d08a6b;
+$code-olive: #b0ae8e;
+$code-brass: #d9b45c;
+$code-denim: #a9bcc7;
+$code-tobacco: #d29b6c;
+$code-cream: #f1e9da;
+$code-muted: #c9b99b;
 
 :root {
   color-scheme: dark;
@@ -30,22 +37,28 @@ $code-purple: #ae81ff;
   --accent: #{$accent};
   --on-accent: #{$on-accent};
   --border: #{$border};
-  --accent-soft: rgba(110, 231, 224, 0.08);
-  --shadow: rgba(0, 0, 0, 0.35);
+  --rust: #{$rust};
+  --olive: #{$olive};
+  --denim: #{$denim};
+  --brass: #{$brass};
+  --accent-soft: rgba(210, 155, 108, 0.1);
+  --shadow: rgba(0, 0, 0, 0.4);
+  // Subtle paper grain: two offset dot fields, barely there.
+  --grain: radial-gradient(rgba(241, 233, 218, 0.025) 1px, transparent 1px);
 
-  // Typography: serif display for editorial authority, sans for reading,
-  // mono for labels, dates and evidence markers.
-  --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  // Typography: old-style serif for display and reading, small
+  // sans for furniture, mono only where numbers must line up.
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Times New Roman", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   --font-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas,
     "Courier New", monospace;
-  --line-height: 1.75;
-  --line-height-tight: 1.25;
+  --line-height: 1.78;
+  --line-height-tight: 1.28;
 
-  // Sizing
-  --content-max-width: 1080px;
-  --reading-max-width: 760px;
+  --content-max-width: 1040px;
+  --reading-max-width: 720px;
   --spacing-xs: 0.5rem;
   --spacing-sm: 1rem;
   --spacing-md: 1.5rem;
@@ -56,21 +69,26 @@ $code-purple: #ae81ff;
   --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-// Light mode: same structure, paper-and-ink values. Accent darkens to
-// keep AA contrast on a light background.
+// Light mode: aged paper and espresso ink. Accents deepen to the
+// garment colours themselves (tobacco, rust, olive) for AA contrast.
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --bg: #f7f8f7;
-    --surface: #ffffff;
-    --surface-raised: #eef2f1;
-    --text: #14202a;
-    --muted: #4d5d69;
-    --accent: #0e7490;
-    --on-accent: #ffffff;
-    --border: #d4dddc;
-    --accent-soft: rgba(14, 116, 144, 0.07);
-    --shadow: rgba(20, 32, 42, 0.08);
+    --bg: #f1e9da;
+    --surface: #e9dfce;
+    --surface-raised: #e2d3b8;
+    --text: #2b211c;
+    --muted: #5c4a3a;
+    --accent: #7a4a2b;
+    --on-accent: #f1e9da;
+    --border: #c9b99b;
+    --rust: #8a3b2a;
+    --olive: #5b5a43;
+    --denim: #4e6575;
+    --brass: #7a5c14;
+    --accent-soft: rgba(122, 74, 43, 0.09);
+    --shadow: rgba(43, 33, 28, 0.14);
+    --grain: radial-gradient(rgba(43, 33, 28, 0.035) 1px, transparent 1px);
   }
 }
 
@@ -100,11 +118,31 @@ $breakpoint-lg: 1024px;
   border-radius: 2px;
 }
 
-// Small mono label used for kickers, section markers and evidence tags.
+// Small-caps label for kickers, chapter markers and exhibit tags:
+// a dictionary headword, not a terminal prompt.
 @mixin label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+}
+
+// Narrow plaid band, used once at the very top of the page like the
+// lining of a coat. Rust and olive threads over espresso.
+@mixin plaid-band {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 46px,
+      rgba(138, 59, 42, 0.55) 46px 50px,
+      transparent 50px 92px,
+      rgba(91, 90, 67, 0.5) 92px 94px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 3px,
+      rgba(201, 185, 155, 0.35) 3px 4px
+    ),
+    #2b211c;
 }

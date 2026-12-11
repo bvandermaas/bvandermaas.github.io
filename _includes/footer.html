@@ -1,24 +1,19 @@
 <footer class="site-footer">
   <div class="footer-content">
-    <div class="footer-line">
-      <span class="prompt" aria-hidden="true">&gt;</span>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="{{ '/' | relative_url }}">home</a>
-        <span class="separator" aria-hidden="true">//</span>
-        <a href="{{ '/articles/' | relative_url }}">articles</a>
-        <span class="separator" aria-hidden="true">//</span>
-        <a href="{{ '/about/' | relative_url }}">about</a>
-      </nav>
-    </div>
-    <div class="footer-line">
-      <span class="prompt" aria-hidden="true">&gt;</span>
-      <div class="footer-social">
-        <a href="https://github.com/bvandermaas" rel="noopener noreferrer" target="_blank">github</a>
-        <span class="separator" aria-hidden="true">//</span>
-        <a href="https://linkedin.com/in/bvandermaas" rel="noopener noreferrer" target="_blank">linkedin</a>
-        <span class="separator" aria-hidden="true">//</span>
-        <a href="{{ '/feed.xml' | relative_url }}">feed</a>
-      </div>
+    <p class="footer-fleuron" aria-hidden="true">&#10086;</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <span class="separator" aria-hidden="true">&middot;</span>
+      <a href="{{ '/articles/' | relative_url }}">Articles</a>
+      <span class="separator" aria-hidden="true">&middot;</span>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+    </nav>
+    <div class="footer-social">
+      <a href="https://github.com/bvandermaas" rel="noopener noreferrer" target="_blank">GitHub</a>
+      <span class="separator" aria-hidden="true">&middot;</span>
+      <a href="https://linkedin.com/in/bvandermaas" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+      <span class="separator" aria-hidden="true">&middot;</span>
+      <a href="{{ '/feed.xml' | relative_url }}">Feed</a>
     </div>
     <div class="footer-bottom">
       <p>&copy; {{ site.time | date: '%Y' }} {{ site.author }}. Transparency over dashboards. Evidence over advocacy.</p>

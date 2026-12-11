@@ -1,4 +1,4 @@
-// Layout — research-lab editorial
+// Layout — soft dark academia editorial
 * {
   box-sizing: border-box;
 }
@@ -11,6 +11,8 @@ body {
 
 body {
   background-color: var(--bg);
+  background-image: var(--grain);
+  background-size: 22px 22px;
   color: var(--text);
   font-family: var(--font-sans);
   line-height: var(--line-height);
@@ -22,8 +24,17 @@ body {
 
 // ---------- Header: newspaper masthead, not an app bar ----------
 header.site-header {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 3px double var(--border);
   background-color: var(--bg);
+  position: relative;
+
+  // Plaid coat-lining band along the top edge.
+  &::before {
+    content: "";
+    display: block;
+    height: 7px;
+    @include plaid-band;
+  }
 }
 
 .header-content {
@@ -58,7 +69,8 @@ header.site-header {
   }
 
   .site-title-mark {
-    color: var(--accent);
+    color: var(--rust);
+    font-style: italic;
   }
 }
 
@@ -104,12 +116,12 @@ main {
 
 .kicker {
   @include label;
-  color: var(--accent);
+  color: var(--rust);
   margin: 0 0 var(--spacing-md);
 
   &::before {
-    content: "// ";
-    color: var(--muted);
+    content: "\2766  ";
+    color: var(--rust);
   }
 }
 
@@ -143,7 +155,7 @@ main {
   margin: 0;
 
   .separator {
-    color: var(--accent);
+    color: var(--rust);
   }
 }
 
@@ -175,12 +187,15 @@ main {
 }
 
 .investigates-item {
-  border-top: 2px solid var(--accent);
+  border-top: 1px solid var(--border);
+  box-shadow: inset 0 3px 0 -2px var(--accent);
   padding-top: var(--spacing-sm);
 
   .investigates-index {
-    @include label;
-    color: var(--accent);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--rust);
     display: block;
     margin-bottom: var(--spacing-xs);
   }
@@ -280,8 +295,9 @@ main {
     font-size: 0.65rem;
     color: var(--muted);
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: 2px;
     padding: 0.2rem 0.6rem;
+    background-color: var(--surface);
     text-decoration: none;
 
     &:hover {
@@ -314,8 +330,10 @@ main {
 .credibility {
   margin-top: var(--spacing-xl);
   background-color: var(--surface);
+  // Bookplate frame: a double rule, as pasted inside a cloth binding.
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
+  outline: 1px solid var(--border);
+  outline-offset: -6px;
   padding: var(--spacing-lg);
   display: grid;
   grid-template-columns: 1fr auto;
@@ -411,11 +429,14 @@ article.page {
   align-items: center;
 
   .separator {
-    color: var(--accent);
+    color: var(--rust);
   }
 
   .reading-time {
-    color: var(--accent);
+    color: var(--olive);
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0.04em;
   }
 }
 
@@ -462,13 +483,15 @@ article.page {
   }
 }
 
-// ---------- Footer: terminal signature, refined ----------
+// ---------- Footer: a colophon, not a terminal ----------
+// The old > prompt belonged to the research-lab theme. A book ends
+// with a colophon: who set it, where, and in what spirit. The
+// fleuron and small caps carry the signature now.
 footer.site-footer {
-  border-top: 1px solid var(--border);
+  border-top: 3px double var(--border);
   padding: var(--spacing-lg) var(--spacing-md);
   margin-top: auto;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  text-align: center;
 }
 
 .footer-content {
@@ -476,30 +499,28 @@ footer.site-footer {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
-}
-
-.footer-line {
-  display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  flex-wrap: wrap;
 }
 
-.prompt {
-  color: var(--accent);
-  font-weight: 700;
+.footer-fleuron {
+  color: var(--rust);
+  font-size: 1.1rem;
+  line-height: 1;
+  margin: 0;
 }
 
 .footer-nav,
 .footer-social {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
 }
 
 .footer-nav a,
 .footer-social a {
+  @include label;
   color: var(--muted);
   text-decoration: none;
   padding: 0.2rem 0;
@@ -521,11 +542,10 @@ footer.site-footer {
 
 .footer-bottom {
   color: var(--muted);
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  margin-top: var(--spacing-sm);
-  padding-top: var(--spacing-sm);
-  border-top: 1px solid var(--border);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  margin-top: var(--spacing-xs);
 
   p {
     margin: 0;
