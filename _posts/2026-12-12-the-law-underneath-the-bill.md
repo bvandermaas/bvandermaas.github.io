@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "The law underneath the bill"
+title: "Laws of AI Economics: Part 1 - Jevons Law"
 date: 2026-12-12 09:37:00 +0100
 categories: ["AI Economics", "FinOps"]
 tags: ["jevons-paradox", "tokenomics", "ai-economics", "forensic-operations"]
