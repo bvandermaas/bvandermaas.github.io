@@ -5,7 +5,7 @@ date: 2026-12-11 10:42:00 +0100
 categories: ["AI Economics", "FinOps"]
 tags: ["tokenomics", "finops", "ai-economics", "forensic-operations"]
 description: "Two datasets, same direction: token consumption is exploding, price per token is collapsing, and a flat AI bill proves very little on its own."
-published: true
+published: false
 ---
 
 Two datasets, same direction.
